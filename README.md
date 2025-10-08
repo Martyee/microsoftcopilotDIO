@@ -31,3 +31,63 @@ Por fim, explorei a criação de um copiloto do zero ("em branco"). Esta abordag
 * Construir o fluxo da conversa no **Canvas de criação**, utilizando nós para enviar mensagens, fazer perguntas, executar ações e usar variáveis para armazenar informações.
 
 **Principal aprendizado:** Embora mais trabalhosa, esta abordagem é a mais poderosa para criar copilotos altamente personalizados e complexos. Ela permite desenvolver lógicas de conversação específicas para as necessidades do negócio, integrando condições, variáveis e chamadas para sistemas externos, oferecendo máxima flexibilidade.
+
+
+# Resumo de aprendizado II
+
+## 1. Criar um Copilot em Branco
+
+O ponto de partida é sempre um projeto limpo para garantir o controle total sobre o ambiente:
+
+* **Acessar o Copilot Studio:** Entre na plataforma com suas credenciais.
+* **Iniciar Novo Copilot:** Clique na opção para "Criar um novo Copilot/Agente" (`Create a new Copilot/Agent`).
+* **Configuração Inicial:**
+    * **Nome:** Escolha um nome descritivo (ex: `"Assistente de Suporte"`).
+    * **Idioma Principal:** Selecione o idioma (ex: `Português`).
+    * **Criação:** Escolha a opção Copilot em branco (`blank`) para começar sem tópicos ou fontes de conhecimento predefinidos.
+
+## 2. Customizar um Tópico
+
+Tópicos definem o fluxo de conversas. A customização envolve lógica de NLU e coleta de dados:
+
+* **Acessar a Seção de Tópicos:** No painel de navegação, selecione "Tópicos" (`Topics`).
+* **Escolher/Criar Tópico:** Crie um novo tópico (ex: `"Consultar Status do Pedido"`).
+* **Definir Frases de Gatilho (Trigger Phrases):** Adicione as variações de frases que ativam este tópico (ex: `"Onde está meu pedido?"`, `"Quero rastrear a entrega"`, `"Status do meu pedido"`).
+* **Customizar o Fluxo (Lógica):**
+    * Adicione um nó "Fazer uma Pergunta" (`Ask a question`) para obter a informação necessária.
+    * **Captura de Dados:** Use uma Entidade Personalizada (ex: `@numero_pedido`) para extrair a informação e armazená-la em uma variável.
+    * **Ação Externa:** Adicione um nó "Chamar uma Ação" (`Call an action`) para simular uma consulta de status em um sistema externo.
+    * **Resposta Final:** Adicione um nó de Mensagem (`Message`) para comunicar o resultado ao usuário.
+
+## 3. Personalizar uma Mensagem de Erro de Tópico
+
+É fundamental orientar o usuário em caso de dados incorretos, melhorando a taxa de sucesso da captura de informações:
+
+* **Acessar as Propriedades da Pergunta:** Clique no nó "Fazer uma Pergunta" no Canvas de Criação.
+* **Ajustar Comportamento da Pergunta:** Navegue até a seção "Comportamento da Pergunta" (`Question Behavior`).
+* **Configurar Repetição (Reprompts):** Encontre e selecione "Personalizar as Mensagens de Repetição" (`Customize Reprompts`).
+* **Definir a Mensagem de Erro:**
+    * **Mensagem:** Insira uma mensagem de erro clara e instrutiva. Ex: `"Parece que o formato do número do pedido está incorreto. Por favor, insira o número do seu pedido no formato XXX-12345."`
+    * **Contagem de Repetição:** Defina o número de tentativas permitidas antes que o chatbot recorra ao fluxo de fallback.
+
+## 4. Aumentar e Diminuir a Qualidade da Resposta com GenAI (Respostas Generativas)
+
+Este passo explora como as Fontes de Conhecimento (`Knowledge Sources`) ditam a qualidade e a precisão das respostas generativas da IA.
+
+### A. Aumentar a Qualidade (Melhorar a Precisão)
+
+A chave é fornecer à IA um conjunto de dados confiável e restrito:
+
+* **Restringir Fontes de Conhecimento:** No painel "IA Generativa" (`Generative AI`), adicione o URL exato da sua página de FAQ ou carregue um arquivo PDF (manual do produto) como Fonte de Conhecimento.
+* **Benefício:** Limitar a busca a fontes relevantes e verificadas aumenta a precisão e a qualidade das respostas generativas.
+* **Instruções de Sistema (System Prompts):** Configure a IA para responder de forma formal, objetiva e exclusivamente com base nas fontes fornecidas, refinando o tom e o conteúdo.
+
+### B. Diminuir a Qualidade (Ampliar Demais o Escopo)
+
+Para demonstrar o impacto de fontes inadequadas, amplie a base de dados do chatbot para incluir informações não direcionadas:
+
+* **Adicionar Fontes Amplas/Genéricas:** No painel "IA Generativa", adicione um URL que não é específico para a sua empresa (ex: um blog genérico do setor).
+* **Resultado:** A busca em fontes amplas aumenta o risco de a IA:
+    * **Alucinar:** Gerar fatos inventados.
+    * **Misturar Contextos:** Fornecer informações irrelevantes para o seu produto.
+* **Demonstração:** Este exercício ilustra a importância de restringir as `Knowledge Sources` para manter a precisão e a confiabilidade das respostas.
